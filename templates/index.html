@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ContractAI — AI-powered contract analysis with NLP, risk scoring, readability analysis, and clause similarity detection.">
+    <title>ContractAI — AI-Powered Contract Analysis</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <div class="nav-logo">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="url(#grad)" stroke-width="2">
+                    <defs>
+                        <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#6366f1"/>
+                            <stop offset="100%" style="stop-color:#8b5cf6"/>
+                        </linearGradient>
+                    </defs>
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <path d="M9 15l2 2 4-4"/>
+                </svg>
+            </div>
+            <div class="nav-text">
+                <h1>ContractAI</h1>
+                <span class="nav-subtitle">AI + ML-Powered Contract Analysis</span>
+            </div>
+            <span class="nav-version">v2.0</span>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        <!-- Upload Section -->
+        <section class="upload-section" id="uploadSection">
+            <div class="hero-text">
+                <h2>Analyze contracts with <span class="gradient-text">artificial intelligence</span></h2>
+                <p>Upload your contract and get instant risk analysis, NLP entity extraction, readability scoring, clause similarity detection, and actionable negotiation suggestions.</p>
+            </div>
+
+            <div class="drop-zone" id="dropZone">
+                <div class="drop-icon">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                        <line x1="12" y1="18" x2="12" y2="12"/>
+                        <line x1="9" y1="15" x2="12" y2="12"/>
+                        <line x1="15" y1="15" x2="12" y2="12"/>
+                    </svg>
+                </div>
+                <p class="drop-text">Drag & drop your contract here</p>
+                <p class="drop-subtext">or click to browse</p>
+                <input type="file" id="fileInput" name="file" accept=".pdf,.docx,.txt" hidden>
+            </div>
+            
+            <div class="file-info" id="fileInfo">
+                <div class="file-details">
+                    <span class="file-name" id="fileName">document.pdf</span>
+                    <span class="file-size" id="fileSize">2.4 MB</span>
+                </div>
+                <button class="remove-file" id="removeFile" aria-label="Remove file">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/>
+                        <line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="upload-meta">
+                <span class="accepted-types">PDF, DOCX, TXT (max 16MB)</span>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="contractType">Contract Type</label>
+                    <select id="contractType" name="contract_type">
+                        <option value="other">Other</option>
+                        <option value="employment">Employment</option>
+                        <option value="rental">Rental / Lease</option>
+                        <option value="service">Service Agreement</option>
+                        <option value="nda">Non-Disclosure Agreement</option>
+                        <option value="loan">Loan Agreement</option>
+                        <option value="partnership">Partnership</option>
+                        <option value="sales">Sales Contract</option>
+                        <option value="license">License Agreement</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="analysisType">Analysis Type</label>
+                    <select id="analysisType" name="analysis_type">
+                        <option value="full">Full Analysis (Recommended)</option>
+                        <option value="quick">Quick Summary</option>
+                        <option value="risk">Risk Focus</option>
+                        <option value="legal">Legal Review</option>
+                        <option value="financial">Financial Terms</option>
+                        <option value="compliance">Compliance Check</option>
+                    </select>
+                </div>
+            </div>
+
+            <button class="btn-analyze" id="analyzeBtn">
+                <span>Analyze Contract</span>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3"/>
+                </svg>
+            </button>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🧠</div>
+                    <h4>NLP Analysis</h4>
+                    <p>spaCy-powered entity extraction, clause segmentation & anomaly detection</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📊</div>
+                    <h4>Risk Engine</h4>
+                    <p>Ensemble scoring combining AI, NLP, similarity & readability signals</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🔍</div>
+                    <h4>Clause Similarity</h4>
+                    <p>TF-IDF comparison against curated corpus of dangerous clause patterns</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">📖</div>
+                    <h4>Readability</h4>
+                    <p>Flesch-Kincaid, Gunning Fog, legal jargon density & complexity metrics</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Section -->
+        <section class="loading-section" id="loadingSection" style="display: none;">
+            <div class="loading-card">
+                <div class="loading-spinner">
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring"></div>
+                    <div class="spinner-ring"></div>
+                </div>
+                <h3 class="loading-title">Analyzing Contract</h3>
+                <div class="loading-steps">
+                    <div class="loading-step" data-step="0">
+                        <span class="step-dot"></span>
+                        <span class="step-text">Extracting text...</span>
+                    </div>
+                    <div class="loading-step" data-step="1">
+                        <span class="step-dot"></span>
+                        <span class="step-text">Running NLP pipeline...</span>
+                    </div>
+                    <div class="loading-step" data-step="2">
+                        <span class="step-dot"></span>
+                        <span class="step-text">AI clause analysis...</span>
+                    </div>
+                    <div class="loading-step" data-step="3">
+                        <span class="step-dot"></span>
+                        <span class="step-text">Computing risk ensemble...</span>
+                    </div>
+                    <div class="loading-step" data-step="4">
+                        <span class="step-dot"></span>
+                        <span class="step-text">Generating report...</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Section -->
+        <section class="results-section" id="resultsSection" style="display: none;">
+            <div class="results-header">
+                <h2>Analysis Results</h2>
+                <div class="results-actions">
+                    <button class="btn-export" id="exportBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="7 10 12 15 17 10"/>
+                            <line x1="12" y1="15" x2="12" y2="3"/>
+                        </svg>
+                        Export PDF
+                    </button>
+                </div>
+            </div>
+
+            <!-- Ensemble Risk Meter -->
+            <div class="risk-meter-container">
+                <div class="risk-header-row">
+                    <div class="risk-meter-block">
+                        <h3>AI Risk Score</h3>
+                        <div class="risk-meter">
+                            <div class="risk-meter-fill" id="riskMeterFill"></div>
+                        </div>
+                        <div class="risk-score">
+                            <span class="risk-label">Risk Score</span>
+                            <span class="risk-value" id="riskValue">0</span>
+                            <span class="risk-max">/10</span>
+                        </div>
+                        <div class="risk-level" id="riskLevel">LOW</div>
+                    </div>
+                    <div class="risk-meter-block ensemble-block" id="ensembleBlock" style="display:none;">
+                        <h3>Ensemble Score</h3>
+                        <div class="risk-meter">
+                            <div class="risk-meter-fill ensemble-fill" id="ensembleMeterFill"></div>
+                        </div>
+                        <div class="risk-score">
+                            <span class="risk-label">ML Score</span>
+                            <span class="risk-value" id="ensembleValue">0</span>
+                            <span class="risk-max">/10</span>
+                        </div>
+                        <div class="risk-level" id="ensembleLevel">LOW</div>
+                        <div class="confidence-badge" id="confidenceBadge">
+                            <span class="confidence-label">Confidence:</span>
+                            <span class="confidence-value" id="confidenceValue">—</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="recommendation-banner" id="recommendationBanner">
+                <span class="rec-icon"></span>
+                <span class="rec-text" id="recText">SAFE TO SIGN</span>
+                <span class="rec-reason" id="recReason"></span>
+            </div>
+
+            <div class="summary-card">
+                <h3>Summary</h3>
+                <p id="summaryText"></p>
+            </div>
+
+            <!-- ML Insights Section -->
+            <div class="ml-insights" id="mlInsights" style="display: none;">
+                <h3 class="section-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                        <line x1="9" y1="9" x2="9.01" y2="9"/>
+                        <line x1="15" y1="9" x2="15.01" y2="9"/>
+                    </svg>
+                    ML / NLP Insights
+                </h3>
+
+                <!-- Readability Card -->
+                <div class="insight-card" id="readabilityCard" style="display:none;">
+                    <h4>📖 Readability Analysis</h4>
+                    <div class="metrics-grid" id="readabilityMetrics"></div>
+                    <p class="insight-note" id="readabilityNote"></p>
+                </div>
+
+                <!-- NLP Entities Card -->
+                <div class="insight-card" id="nlpCard" style="display:none;">
+                    <h4>🧠 NLP Entity Extraction</h4>
+                    <div class="entities-container" id="entitiesContainer"></div>
+                    <div class="nlp-stats" id="nlpStats"></div>
+                </div>
+
+                <!-- Similarity Card -->
+                <div class="insight-card" id="similarityCard" style="display:none;">
+                    <h4>🔍 Dangerous Clause Similarity</h4>
+                    <div class="similarity-matches" id="similarityMatches"></div>
+                </div>
+
+                <!-- Template Compliance Card -->
+                <div class="insight-card" id="templateCard" style="display:none;">
+                    <h4>📋 Template Compliance</h4>
+                    <div class="template-meters" id="templateMeters"></div>
+                    <div class="template-missing" id="templateMissing"></div>
+                </div>
+
+                <!-- Risk Decomposition -->
+                <div class="insight-card" id="riskDecompCard" style="display:none;">
+                    <h4>📊 Risk Decomposition</h4>
+                    <div class="risk-bars" id="riskBars"></div>
+                    <div class="risk-factors" id="riskFactors"></div>
+                </div>
+            </div>
+
+            <!-- Negotiation Suggestions -->
+            <div class="negotiation-section" id="negotiationSection" style="display:none;">
+                <h3>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 20h9"/>
+                        <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                    </svg>
+                    Negotiation Priorities
+                </h3>
+                <div class="negotiation-list" id="negotiationList"></div>
+            </div>
+
+            <div class="clauses-grid">
+                <div class="dangerous-clauses" id="dangerousClauses">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                            <line x1="12" y1="9" x2="12" y2="13"/>
+                            <line x1="12" y1="17" x2="12.01" y2="17"/>
+                        </svg>
+                        Dangerous Clauses
+                    </h3>
+                    <div class="clauses-list" id="dangerousClausesList"></div>
+                </div>
+
+                <div class="missing-clauses" id="missingClauses">
+                    <h3>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="12" y1="8" x2="12" y2="12"/>
+                            <line x1="12" y1="16" x2="12.01" y2="16"/>
+                        </svg>
+                        Missing Clauses
+                    </h3>
+                    <div class="clauses-list" id="missingClausesList"></div>
+                </div>
+            </div>
+
+            <div class="obligations-section">
+                <h3>Key Obligations</h3>
+                <div class="obligations-grid">
+                    <div class="obligations-card party-a">
+                        <h4>Party A</h4>
+                        <ul id="obligationsA"></ul>
+                    </div>
+                    <div class="obligations-card party-b">
+                        <h4>Party B</h4>
+                        <ul id="obligationsB"></ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dates-section" id="datesSection">
+                <h3>Important Dates</h3>
+                <div class="timeline" id="timeline"></div>
+            </div>
+
+            <div class="financial-section" id="financialSection">
+                <h3>Financial Terms</h3>
+                <div class="financial-list" id="financialList"></div>
+            </div>
+
+            <div class="termination-section" id="terminationSection">
+                <h3>Termination Conditions</h3>
+                <ul class="termination-list" id="terminationList"></ul>
+            </div>
+
+            <div class="questions-section" id="questionsSection">
+                <h3>Questions to Ask Before Signing</h3>
+                <ol class="questions-list" id="questionsList"></ol>
+            </div>
+
+            <button class="btn-new-analysis" id="newAnalysisBtn">
+                Analyze Another Contract
+            </button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>ContractAI v2.0 — Powered by Groq LLM + spaCy NLP + Ensemble ML</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
